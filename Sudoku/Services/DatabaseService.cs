@@ -52,19 +52,22 @@ namespace Sudoku.Services
                     {
                         Difficulty = "Easy",
                         Puzzle = "530070000600195000098000060800060003400803001700020006060000280000419005000080079",
-                        Solution = "534678912672195348198342567859761423426853791713924856961537284287419635345286179"
+                        Solution = "534678912672195348198342567859761423426853791713924856961537284287419635345286179",
+                        Status = 0
                     },
                     new Models.SudokuPuzzles
                     {
                         Difficulty = "Medium",
                         Puzzle = "600120384008459072000006005000264030070080006940003000310000050089700000502000190",
-                        Solution = ""
+                        Solution = "685129384948459172231786495597264831473981256942537618316895742852341976",
+                        Status = 0
                     },
                     new Models.SudokuPuzzles
                     {
                         Difficulty = "Hard",
                         Puzzle = "300200000000107000706030500070009080900020004010800050009040301000702000000008006",
-                        Solution = ""
+                        Solution = "315248976849176523726359418573481269964523187182764350431895702297610835658932041",
+                        Status = 0
                     }
                 };
                 await _database.InsertAllAsync(puzzles);
@@ -74,7 +77,7 @@ namespace Sudoku.Services
         {
             await InitializeAsync();
             var puzzles = await _database.Table<Models.SudokuPuzzles>()
-                .Where(p=> p.Difficulty == difficulty && p.Status == 0)
+                .Where(p=> p.Difficulty == difficulty)
                 .ToListAsync();
             if (puzzles.Count == 0)
                 return null;
@@ -95,6 +98,18 @@ namespace Sudoku.Services
             puzzle.Status = status;
 
             await _database.UpdateAsync(puzzle);
+        }
+
+        public async Task<List<GameResults>> GetGameResultsAsync()
+        {
+            return await _database.Table<GameResults>()
+                                  .OrderByDescending(x => x.DatePlayed)
+                                  .ToListAsync();
+        }
+
+        public async Task<int> SaveGameResultAsync(GameResults result)
+        {
+            return await _database.InsertAsync(result);
         }
     }
 

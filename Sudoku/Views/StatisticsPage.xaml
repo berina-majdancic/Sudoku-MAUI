@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Sudoku.Views.StatisticsPage"
+             Title="Statistics">
+    <ContentPage.Resources>
+     <Style x:Key="StatCard" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="#242424"/>
+            <Setter Property="Stroke" Value="#383838"/>
+            <Setter Property="StrokeThickness" Value="1"/>
+            <Setter Property="StrokeShape" Value="RoundRectangle 10"/>
+            <Setter Property="Padding" Value="16"/>
+        </Style>
+
+        <Style x:Key="StatTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="TextColor" Value="#888888"/>
+            <Setter Property="CharacterSpacing" Value="2"/>
+            <Setter Property="HorizontalOptions" Value="Center"/>
+        </Style>
+
+        <Style x:Key="StatValue" TargetType="Label">
+            <Setter Property="FontSize" Value="26"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="TextColor" Value="#E5E5DD"/>
+            <Setter Property="HorizontalOptions" Value="Center"/>
+        </Style>
+
+        <Style x:Key="SectionTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="TextColor" Value="#E5E5DD"/>
+            <Setter Property="CharacterSpacing" Value="3"/>
+            <Setter Property="Margin" Value="0,8,0,0"/>
+        </Style>
+
+        <Style x:Key="DifficultyTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="TextColor" Value="#E5E5DD"/>
+            <Setter Property="CharacterSpacing" Value="2"/>
+        </Style>
+
+        <Style x:Key="DifficultyValue" TargetType="Label">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="TextColor" Value="#888888"/>
+            <Setter Property="HorizontalOptions" Value="End"/>
+        </Style>
+
+    </ContentPage.Resources>
+
+    <Grid Padding="12"
+          RowDefinitions="Auto,*,Auto"
+          RowSpacing="15">
+
+        <!-- HEADER -->
+
+        <VerticalStackLayout Grid.Row="0"
+                             Spacing="3"
+                             Margin="0,5,0,5"
+                             HorizontalOptions="Center">
+
+            <Label Text="STATISTICS"
+                   FontSize="27"
+                   FontAttributes="Bold"
+                   TextColor="#F2F2F2"
+                   CharacterSpacing="4"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="YOUR PROGRESS"
+                   FontSize="12"
+                   TextColor="#888888"
+                   CharacterSpacing="2"
+                   HorizontalOptions="Center"/>
+
+        </VerticalStackLayout>
+
+        <!-- SCROLLABLE CONTENT -->
+
+        <ScrollView Grid.Row="1"
+                    VerticalScrollBarVisibility="Never">
+
+            <VerticalStackLayout Spacing="14">
+
+                <!-- OVERALL STATISTICS -->
+
+                <Grid ColumnDefinitions="*,*"
+                      RowDefinitions="Auto,Auto,Auto"
+                      ColumnSpacing="12"
+                      RowSpacing="12">
+
+                    <!-- Games played -->
+
+                    <Border Grid.Row="0"
+                            Grid.Column="0"
+                            Style="{StaticResource StatCard}">
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label Text="GAMES PLAYED"
+                                   Style="{StaticResource StatTitle}"/>
+
+                            <Label x:Name="GamesPlayedLabel"
+                                   Text="0"
+                                   Style="{StaticResource StatValue}"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <!-- Games won -->
+
+                    <Border Grid.Row="0"
+                            Grid.Column="1"
+                            Style="{StaticResource StatCard}">
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label Text="GAMES WON"
+                                   Style="{StaticResource StatTitle}"/>
+
+                            <Label x:Name="GamesWonLabel"
+                                   Text="0"
+                                   Style="{StaticResource StatValue}"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <!-- Win rate -->
+
+                    <Border Grid.Row="1"
+                            Grid.Column="0"
+                            Style="{StaticResource StatCard}">
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label Text="WIN RATE"
+                                   Style="{StaticResource StatTitle}"/>
+
+                            <Label x:Name="WinRateLabel"
+                                   Text="0%"
+                                   Style="{StaticResource StatValue}"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <!-- Best time -->
+
+                    <Border Grid.Row="1"
+                            Grid.Column="1"
+                            Style="{StaticResource StatCard}">
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label Text="BEST TIME"
+                                   Style="{StaticResource StatTitle}"/>
+
+                            <Label x:Name="BestTimeLabel"
+                                   Text="--:--"
+                                   Style="{StaticResource StatValue}"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <!-- Average time -->
+
+                    <Border Grid.Row="2"
+                            Grid.Column="0"
+                            Style="{StaticResource StatCard}">
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label Text="AVERAGE TIME"
+                                   Style="{StaticResource StatTitle}"/>
+
+                            <Label x:Name="AverageTimeLabel"
+                                   Text="--:--"
+                                   Style="{StaticResource StatValue}"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <!-- Total mistakes -->
+
+                    <Border Grid.Row="2"
+                            Grid.Column="1"
+                            Style="{StaticResource StatCard}">
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label Text="TOTAL MISTAKES"
+                                   Style="{StaticResource StatTitle}"/>
+
+                            <Label x:Name="TotalMistakesLabel"
+                                   Text="0"
+                                   Style="{StaticResource StatValue}"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </Grid>
+
+                <!-- PERFORMANCE -->
+
+                <Label Text="PERFORMANCE"
+                       Style="{StaticResource SectionTitle}"/>
+
+                <Border Style="{StaticResource StatCard}">
+
+                    <VerticalStackLayout Spacing="20">
+
+                        <!-- Easy -->
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Label Text="EASY"
+                                       Style="{StaticResource DifficultyTitle}"/>
+
+                                <Label Grid.Column="1"
+                                       x:Name="EasyPercentageLabel"
+                                       Text="0%"
+                                       Style="{StaticResource DifficultyValue}"/>
+
+                            </Grid>
+
+                            <ProgressBar x:Name="EasyProgress"
+                                         Progress="0"
+                                         ProgressColor="#A5BA9A"
+                                         BackgroundColor="#383838"
+                                         HeightRequest="6"/>
+
+                        </VerticalStackLayout>
+
+                        <!-- Medium -->
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Label Text="MEDIUM"
+                                       Style="{StaticResource DifficultyTitle}"/>
+
+                                <Label Grid.Column="1"
+                                       x:Name="MediumPercentageLabel"
+                                       Text="0%"
+                                       Style="{StaticResource DifficultyValue}"/>
+
+                            </Grid>
+
+                            <ProgressBar x:Name="MediumProgress"
+                                         Progress="0"
+                                         ProgressColor="#D2BE91"
+                                         BackgroundColor="#383838"
+                                         HeightRequest="6"/>
+
+                        </VerticalStackLayout>
+
+                        <!-- Hard -->
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Label Text="HARD"
+                                       Style="{StaticResource DifficultyTitle}"/>
+
+                                <Label Grid.Column="1"
+                                       x:Name="HardPercentageLabel"
+                                       Text="0%"
+                                       Style="{StaticResource DifficultyValue}"/>
+
+                            </Grid>
+
+                            <ProgressBar x:Name="HardProgress"
+                                         Progress="0"
+                                         ProgressColor="#BE8C83"
+                                         BackgroundColor="#383838"
+                                         HeightRequest="6"/>
+
+                        </VerticalStackLayout>
+
+                        <!-- Expert -->
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Label Text="EXPERT"
+                                       Style="{StaticResource DifficultyTitle}"/>
+
+                                <Label Grid.Column="1"
+                                       x:Name="ExpertPercentageLabel"
+                                       Text="0%"
+                                       Style="{StaticResource DifficultyValue}"/>
+
+                            </Grid>
+
+                            <ProgressBar x:Name="ExpertProgress"
+                                         Progress="0"
+                                         ProgressColor="#A59ABF"
+                                         BackgroundColor="#383838"
+                                         HeightRequest="6"/>
+
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- RECENT GAMES -->
+
+                <Label Text="RECENT GAMES"
+                       Style="{StaticResource SectionTitle}"/>
+
+                <Border Style="{StaticResource StatCard}">
+
+                    <VerticalStackLayout
+                        x:Name="RecentGamesLayout"
+                        Spacing="12">
+
+                        <VerticalStackLayout
+                            BindableLayout.ItemsSource="{Binding RecentGames}"
+                            Spacing="14">
+
+                            <BindableLayout.EmptyView>
+
+                                <Label Text="No games played yet."
+                                       TextColor="#888888"
+                                       FontSize="13"
+                                       HorizontalOptions="Center"
+                                       Margin="0,12"/>
+
+                            </BindableLayout.EmptyView>
+
+                            <BindableLayout.ItemTemplate>
+
+                                <DataTemplate>
+
+                                    <VerticalStackLayout Spacing="12">
+
+                                        <Grid ColumnDefinitions="*,Auto,Auto"
+                                              ColumnSpacing="15">
+
+                                            <VerticalStackLayout Spacing="4">
+
+                                                <Label Text="{Binding Difficulty}"
+                                                       FontSize="13"
+                                                       FontAttributes="Bold"
+                                                       TextColor="#E5E5DD"
+                                                       CharacterSpacing="1"/>
+
+                                                <Label Text="{Binding FormattedDate}"
+                                                       FontSize="11"
+                                                       TextColor="#888888"/>
+
+                                            </VerticalStackLayout>
+
+                                            <Label Grid.Column="1"
+                                                   Text="{Binding FormattedTime}"
+                                                   FontSize="14"
+                                                   TextColor="#E5E5DD"
+                                                   VerticalOptions="Center"/>
+
+                                            <Label Grid.Column="2"
+                                                   Text="{Binding Status}"
+                                                   TextColor="{Binding StatusColor}"
+                                                   FontSize="11"
+                                                   FontAttributes="Bold"
+                                                   WidthRequest="40"
+                                                   HorizontalTextAlignment="End"
+                                                   VerticalOptions="Center"/>
+
+                                        </Grid>
+
+                                        <BoxView HeightRequest="1"
+                                                 Color="#383838"/>
+
+                                    </VerticalStackLayout>
+
+                                </DataTemplate>
+
+                            </BindableLayout.ItemTemplate>
+
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+        <!-- BACK BUTTON -->
+
+        <Button Grid.Row="2"
+                Text="BACK TO MENU"
+                BackgroundColor="#E5E5DD"
+                TextColor="#181818"
+                FontAttributes="Bold"
+                FontSize="13"
+                CharacterSpacing="2"
+                HeightRequest="48"
+                CornerRadius="9"
+                Margin="0,3,0,5"
+                Clicked="OnBackClicked"/>
+
+    </Grid>
+
+</ContentPage>

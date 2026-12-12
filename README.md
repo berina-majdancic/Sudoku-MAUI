@@ -4,7 +4,7 @@
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?style=flat&logo=dotnet&logoColor=white)
 ![MAUI](https://img.shields.io/badge/.NET-MAUI-512BD4)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat&logo=sqlite&logoColor=white)
-![Status](https://img.shields.io/badge/Status-In%20Development-orange)
+![Status](https://img.shields.io/badge/Status-Completed-purple)
 
 ## Overview
 
@@ -33,6 +33,7 @@ The project focuses on implementing game logic, dynamic UI components, asynchron
 <img width="390" height="895" alt="image" src="https://github.com/user-attachments/assets/8f05e1b9-d32f-4435-b16a-3e5eb802e824" />
 <img width="390" height="895" alt="image" src="https://github.com/user-attachments/assets/f910e0c2-e687-4305-8c30-a75ddb1896ad" />
 <img width="390" height="895" alt="image" src="https://github.com/user-attachments/assets/42151693-8947-4a4a-80f0-287a3e3eded6" />
+<img width="386" height="782" alt="image" src="https://github.com/user-attachments/assets/b740357b-888a-4a0f-b7cf-48bd55bed197" />
 
 
 ## Technologies Used

@@ -1,4 +1,4 @@
-# Sudoku — .NET MAUI
+# Sudoku - .NET MAUI
 
 ![C#](https://img.shields.io/badge/C%23-239120?style=flat&logo=csharp&logoColor=white)
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?style=flat&logo=dotnet&logoColor=white)
@@ -49,10 +49,10 @@ The project focuses on implementing game logic, dynamic UI components, asynchron
 
 ## Application Structure
 
-- **Models** — Data models representing Sudoku puzzles and game results.
-- **Services** — Database initialization, puzzle retrieval, and status management.
-- **Views** — Difficulty selection, gameplay, and results screens.
-- **Resources** — Application assets, fonts, and styling.
+- **Models** - Data models representing Sudoku puzzles and game results.
+- **Services** - Database initialization, puzzle retrieval, and status management.
+- **Views** - Difficulty selection, gameplay, and results screens.
+- **Resources** - Application assets, fonts, and styling.
 
 ## Game Logic
 

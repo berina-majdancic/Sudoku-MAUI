@@ -43,34 +43,95 @@ namespace Sudoku.Services
 
         private async Task SeedPuzzlesAsync()
         {
-            var existingPuzzles = await _database.Table<Models.SudokuPuzzles>().ToListAsync();
-            if (existingPuzzles.Count == 0)
+            var puzzles = new List<SudokuPuzzles>
             {
-                var puzzles = new List<Models.SudokuPuzzles>
-                {
-                    new Models.SudokuPuzzles
-                    {
-                        Difficulty = "Easy",
-                        Puzzle = "530070000600195000098000060800060003400803001700020006060000280000419005000080079",
-                        Solution = "534678912672195348198342567859761423426853791713924856961537284287419635345286179",
-                        Status = 0
-                    },
-                    new Models.SudokuPuzzles
-                    {
-                        Difficulty = "Medium",
-                        Puzzle = "600120384008459072000006005000264030070080006940003000310000050089700000502000190",
-                        Solution = "685129384948459172231786495597264831473981256942537618316895742852341976",
-                        Status = 0
-                    },
-                    new Models.SudokuPuzzles
-                    {
-                        Difficulty = "Hard",
-                        Puzzle = "300200000000107000706030500070009080900020004010800050009040301000702000000008006",
-                        Solution = "315248976849176523726359418573481269964523187182764350431895702297610835658932041",
-                        Status = 0
-                    }
-                };
-                await _database.InsertAllAsync(puzzles);
+        new SudokuPuzzles
+        {
+            Difficulty = "Easy",
+            Puzzle = "859000031340980007627100509400609003506000148270001056180200304730500600060400010",
+            Solution = "859762431341985267627134589418659723596327148273841956185296374734518692962473815",
+            Status = 0
+        },
+
+        new SudokuPuzzles
+        {
+            Difficulty = "Easy",
+            Puzzle = "090700362000549070010020954701008095520100000080050407100037629060005003078296501",
+            Solution = "495781362236549178817623954741368295529174836683952417154837629962415783378296541",
+            Status = 0
+        },
+
+        new SudokuPuzzles
+        {
+            Difficulty = "Easy",
+            Puzzle = "002813074000902813003604052016700528470008006200006709037405000940001007820007090",
+            Solution = "592813674764952813183674952316749528479528136258136749637495281945281367821367495",
+            Status = 0
+        },
+
+
+        new SudokuPuzzles
+        {
+            Difficulty = "Medium",
+            Puzzle = "701000200003060017020079004040010703062907408079084600000000040200601070530020000",
+            Solution = "791345286453862917628179534845216793162937458379584621916753842284691375537428169",
+            Status = 0
+        },
+
+        new SudokuPuzzles
+        {
+            Difficulty = "Medium",
+            Puzzle = "045060007609032000000000009508200104002001058000000392803027000200040980006380701",
+            Solution = "145968237689732415327514869568293174932471658714856392893127546271645983456389721",
+            Status = 0
+        },
+
+        new SudokuPuzzles
+        {
+            Difficulty = "Medium",
+            Puzzle = "800205007500009040901308560003800100602570039000930600005000204208650000300080000",
+            Solution = "834265917526719843971348562493826175682571439157934628765193284248657391319482756",
+            Status = 0
+        },
+
+
+        new SudokuPuzzles
+        {
+            Difficulty = "Hard",
+            Puzzle = "500000000009600320000047086000000200207594000000710095170000600008000004000401050",
+            Solution = "586123749749685321321947586495368217217594863863712495174859632958236174632471958",
+            Status = 0
+        },
+
+        new SudokuPuzzles
+        {
+            Difficulty = "Hard",
+            Puzzle = "000000000002700058317000000470010000500640090100800670000026407005070080000100060",
+            Solution = "859264713642731958317985246476319825528647391193852674981526437265473189734198562",
+            Status = 0
+        },
+
+        new SudokuPuzzles
+        {
+            Difficulty = "Hard",
+            Puzzle = "400000010021060803030200400053006000000809000907530000260000001008650000000083000",
+            Solution = "476398512521764893839215467153426978642879135987531624265947381318652749794183256",
+            Status = 0
+        }
+    };
+
+            var existingPuzzles = await _database
+                .Table<SudokuPuzzles>()
+                .ToListAsync();
+
+            var newPuzzles = puzzles
+                .Where(p => !existingPuzzles.Any(
+                    existing => existing.Puzzle == p.Puzzle))
+                .ToList();
+
+            if (newPuzzles.Count > 0)
+            {
+                await _database.InsertAllAsync(newPuzzles);
             }
         }
         public async Task<Models.SudokuPuzzles?> GetRandomPuzzleAsync(string difficulty)
@@ -102,6 +163,7 @@ namespace Sudoku.Services
 
         public async Task<List<GameResults>> GetGameResultsAsync()
         {
+            await InitializeAsync();
             return await _database.Table<GameResults>()
                                   .OrderByDescending(x => x.DatePlayed)
                                   .ToListAsync();
@@ -109,6 +171,7 @@ namespace Sudoku.Services
 
         public async Task<int> SaveGameResultAsync(GameResults result)
         {
+            await InitializeAsync();
             return await _database.InsertAsync(result);
         }
     }

@@ -1,3 +1,4 @@
+using Sudoku.Models;
 using Sudoku.Services;
 using System.Diagnostics;
 using static SQLite.TableMapping;
@@ -18,9 +19,11 @@ public partial class GamePage : ContentPage
     private short _mistakesCount = 0;
     private int _selectedRow = -1;
     private int _selectedColumn = -1;
+    private int _puzzleId;
     private int[] _mistakePosition = new int[2];
     private  System.Diagnostics.Stopwatch _stopwatch= new();
     private IDispatcherTimer _timer;
+    private TimeSpan _ts;
 
     public GamePage(string difficulty, DatabaseService databaseService)
     {
@@ -179,12 +182,11 @@ public partial class GamePage : ContentPage
             _mistakePosition[1] = _selectedColumn;
             if(_mistakesCount==3)
             {
-                await DisplayAlertAsync("Game Over", "You have made 3 mistakes. Game over!", "OK");
-                await Navigation.PopAsync();
+                await FinishGameAsync(false);
             }
         }
         else
-            CheckSolved();
+            await CheckSolved();
        
     }
     private bool CheckSolution()
@@ -194,7 +196,7 @@ public partial class GamePage : ContentPage
         return false;
     }
 
-    private async void CheckSolved()
+    private async Task CheckSolved()
     {
        // SaveGame();
         for(int row = 0; row < 9; row++)
@@ -205,8 +207,7 @@ public partial class GamePage : ContentPage
                     return;
             }
         }
-        await DisplayAlertAsync("Congratulations!", "You solved the puzzle!", "OK");
-        SendBackButtonPressed();
+        await FinishGameAsync(true);
     }
 
     private void OnEraseClicked(object sender, EventArgs e)
@@ -231,11 +232,12 @@ public partial class GamePage : ContentPage
         int number = _solution[_selectedRow, _selectedColumn];
         _board[_selectedRow, _selectedColumn] = number;
         _cells[_selectedRow, _selectedColumn].Text= number.ToString();
-        CheckSolved();
+        await CheckSolved();
     }
     private async Task LoadPuzzleAsync()
     {
         Models.SudokuPuzzles? puzzle = await _databaseService.GetRandomPuzzleAsync(_difficulty);
+        _puzzleId = puzzle.Id;
 
         if (puzzle == null)
         {
@@ -299,11 +301,56 @@ public partial class GamePage : ContentPage
         _timer.Tick += (s, e) =>
         {
 
-                TimeSpan ts = _stopwatch.Elapsed;
-                TimerLabel.Text = string.Format("{0:00}:{1:00}",ts.Minutes, ts.Seconds );
+                _ts = _stopwatch.Elapsed;
+                TimerLabel.Text = string.Format("{0:00}:{1:00}", _ts.Minutes, _ts.Seconds );
 
         };
         _stopwatch.Start();
         _timer.Start();
+    }
+
+    private async Task SaveGameResultAsync(bool isWon)
+    {
+        var result = new GameResults
+        {
+            PuzzleId = _puzzleId,
+            Difficulty = _difficulty,
+            TimeSeconds = (int)_stopwatch.Elapsed.TotalSeconds,
+            Errors = _mistakesCount,
+            DatePlayed = DateTime.Now,
+            IsWon = isWon
+        };
+
+        await _databaseService.SaveGameResultAsync(result);
+    }
+    private async Task FinishGameAsync(bool isWon)
+    {
+        if (_isGameOver)
+            return;
+
+        _isGameOver = true;
+        _isGameWon = isWon;
+
+        _stopwatch.Stop();
+        _timer.Stop();
+
+        await SaveGameResultAsync(isWon);
+
+        if (isWon)
+        {
+            await DisplayAlertAsync(
+                "Congratulations!",
+                "You solved the puzzle!",
+                "OK");
+        }
+        else
+        {
+            await DisplayAlertAsync(
+                "Game Over",
+                "You have made 3 mistakes. Game over!",
+                "OK");
+        }
+
+        await Navigation.PopAsync();
     }
 }

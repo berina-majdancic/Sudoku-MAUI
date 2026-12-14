@@ -74,21 +74,15 @@
 
         </VerticalStackLayout>
 
-        <!-- SCROLLABLE CONTENT -->
-
         <ScrollView Grid.Row="1"
                     VerticalScrollBarVisibility="Never">
 
             <VerticalStackLayout Spacing="14">
 
-                <!-- OVERALL STATISTICS -->
-
                 <Grid ColumnDefinitions="*,*"
                       RowDefinitions="Auto,Auto,Auto"
                       ColumnSpacing="12"
                       RowSpacing="12">
-
-                    <!-- Games played -->
 
                     <Border Grid.Row="0"
                             Grid.Column="0"
@@ -285,30 +279,6 @@
 
                         </VerticalStackLayout>
 
-                        <!-- Expert -->
-
-                        <VerticalStackLayout Spacing="8">
-
-                            <Grid ColumnDefinitions="*,Auto">
-
-                                <Label Text="EXPERT"
-                                       Style="{StaticResource DifficultyTitle}"/>
-
-                                <Label Grid.Column="1"
-                                       x:Name="ExpertPercentageLabel"
-                                       Text="0%"
-                                       Style="{StaticResource DifficultyValue}"/>
-
-                            </Grid>
-
-                            <ProgressBar x:Name="ExpertProgress"
-                                         Progress="0"
-                                         ProgressColor="#A59ABF"
-                                         BackgroundColor="#383838"
-                                         HeightRequest="6"/>
-
-                        </VerticalStackLayout>
-
                     </VerticalStackLayout>
 
                 </Border>
@@ -396,8 +366,6 @@
             </VerticalStackLayout>
 
         </ScrollView>
-
-        <!-- BACK BUTTON -->
 
         <Button Grid.Row="2"
                 Text="BACK TO MENU"

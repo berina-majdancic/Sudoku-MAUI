@@ -302,7 +302,7 @@ public partial class GamePage : ContentPage
         {
 
                 _ts = _stopwatch.Elapsed;
-                TimerLabel.Text = string.Format("{0:00}:{1:00}", _ts.Minutes, _ts.Seconds );
+                TimerLabel.Text = string.Format("{0:00}:{1:00}", (int)_ts.TotalMinutes, _ts.Seconds );
 
         };
         _stopwatch.Start();
